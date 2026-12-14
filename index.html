@@ -2,297 +2,269 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arsip Kenangan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Sang Putri 👑</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#ECEAF5;--ink:#1E1B4B;--mute:#6B68A0;--lilac:#C9C3EC;--rose:#F2B8C6;--sea:#A9D6CB;--sun:#F6DDA3;--card:#fff;--line:#d8d4ec}
-*{box-sizing:border-box;margin:0}
-body{background:var(--paper);color:var(--ink);font:16px/1.6 'Newsreader',Georgia,serif;min-height:100vh}
-h1,h2,h3,button,input,select,textarea,.ui{font-family:'Bricolage Grotesque',system-ui,sans-serif}
-button{cursor:pointer;border:0;background:none;color:inherit}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.hidden{display:none!important}
-.btn{background:var(--ink);color:#fff;padding:.75rem 1.4rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.danger{background:#B3304F}
-input,select,textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:.75rem 1rem;font-size:1rem;color:var(--ink)}
-textarea{min-height:130px;font-family:'Newsreader',serif;resize:vertical;line-height:1.6}
-label{display:block;font-weight:600;font-size:.85rem;margin:1rem 0 .35rem}
+  :root{
+    --blush:#FFE3EE;
+    --rose:#F4A9C8;
+    --berry:#D9618F;
+    --lilac:#CDB4F6;
+    --plum:#5B2E4F;
+    --cloud:#FFF8FC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Fredoka',system-ui,sans-serif;
+    color:var(--plum);
+    background:linear-gradient(170deg,var(--blush) 0%,#F6DDF4 55%,#E5D9FA 100%);
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  canvas#petals{position:fixed;inset:0;pointer-events:none;z-index:0}
 
-/* AUTH */
-#auth{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr}
-.auth-art{background:var(--ink);color:#fff;padding:4rem;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
-.auth-art h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.95;font-weight:800;letter-spacing:-.04em;position:relative;z-index:1}
-.auth-art p{max-width:30ch;margin-top:1.2rem;opacity:.8;font-style:italic;font-size:1.15rem;position:relative;z-index:1}
-.orb{position:absolute;border-radius:50%;filter:blur(2px)}
-.o1{width:380px;height:380px;background:var(--rose);top:-90px;right:-80px}
-.o2{width:260px;height:260px;background:var(--sea);top:200px;left:-90px}
-.o3{width:150px;height:150px;background:var(--sun);top:90px;left:46%}
-.auth-form{padding:4rem;display:flex;flex-direction:column;justify-content:center;max-width:460px;width:100%;margin:auto}
-.auth-form h2{font-size:1.9rem;letter-spacing:-.02em}
-.err{color:#B3304F;font-size:.9rem;margin-top:.8rem;min-height:1.3em}
-.swap{margin-top:1.2rem;font-size:.9rem;color:var(--mute);text-decoration:underline}
-.setup{background:var(--sun);padding:1rem 1.2rem;border-radius:14px;margin-bottom:1.5rem;font-size:.92rem}
+  .page{
+    position:fixed;inset:0;z-index:1;
+    display:none;flex-direction:column;align-items:center;justify-content:center;
+    padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
+    text-align:center;
+  }
+  .page.active{display:flex}
 
-/* APP */
-#app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
-aside{position:sticky;top:0;height:100vh;padding:2rem 1.6rem;border-right:1.5px solid var(--line);display:flex;flex-direction:column;gap:1.6rem;overflow:auto}
-.brand{font-family:'Bricolage Grotesque';font-weight:800;font-size:1.5rem;letter-spacing:-.04em;line-height:1}
-.brand small{display:block;font-weight:400;font-size:.8rem;letter-spacing:0;color:var(--mute);margin-top:.3rem}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.stat{background:var(--card);border-radius:18px 18px 18px 4px;padding:.8rem 1rem}
-.stat:nth-child(2){border-radius:18px 18px 4px 18px}
-.stat b{font:800 1.8rem/1 'Bricolage Grotesque';display:block}
-.stat span{font-size:.8rem;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{padding:.35rem .85rem;border-radius:999px;font-size:.85rem;font-weight:600;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
-.chip.on{background:var(--ink);color:#fff;box-shadow:none}
-.who{margin-top:auto;font-size:.85rem;color:var(--mute);word-break:break-all}
-main{padding:2.5rem clamp(1.2rem,4vw,4rem) 6rem;max-width:980px;width:100%}
-.today{background:var(--lilac);border-radius:28px;padding:1.6rem 2rem;margin-bottom:2.5rem;display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.today h2{font-size:1.5rem;letter-spacing:-.02em;line-height:1.15;max-width:22ch}
-.today p{font-style:italic;max-width:46ch;margin-top:.4rem}
-.year{font:800 clamp(3rem,8vw,6rem)/1 'Bricolage Grotesque';letter-spacing:-.05em;color:var(--lilac);margin:2rem 0 .5rem}
-.thread{border-left:2.5px dashed var(--lilac);margin-left:10px;padding-left:2rem}
-.mem{position:relative;background:var(--card);border-radius:24px;overflow:hidden;margin-bottom:1.6rem;cursor:pointer;transition:transform .2s;display:grid;grid-template-columns:minmax(0,1fr)}
-.mem:hover{transform:translateX(6px)}
-.mem::before{content:"";position:absolute;left:calc(-2rem - 10px);top:1.6rem;width:16px;height:16px;border-radius:50%;background:var(--dot,var(--rose));border:3px solid var(--paper)}
-.mem img{width:100%;max-height:340px;object-fit:cover;display:block}
-.mem .body{padding:1.2rem 1.5rem 1.4rem}
-.meta{display:flex;gap:.6rem;align-items:center;font:600 .82rem 'Bricolage Grotesque';color:var(--mute)}
-.tag{background:var(--dot,var(--rose));color:var(--ink);padding:.15rem .65rem;border-radius:999px}
-.mem h3{font-size:1.45rem;letter-spacing:-.02em;margin:.4rem 0 .3rem;line-height:1.2}
-.mem p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#403d6e}
-.empty{text-align:center;padding:4rem 1rem;color:var(--mute)}
-.empty h2{color:var(--ink);font-size:1.6rem;margin-bottom:.4rem}
-.fab{position:fixed;right:2rem;bottom:2rem;z-index:5;box-shadow:0 12px 30px rgba(30,27,75,.3);padding:1rem 1.8rem}
+  .card{
+    width:min(100%,420px);
+    background:var(--cloud);
+    border-radius:36px 36px 36px 12px;
+    padding:36px 28px 30px;
+    box-shadow:0 10px 0 var(--rose), 0 24px 40px rgba(217,97,143,.25);
+  }
 
-/* MODAL */
-.modal{position:fixed;inset:0;background:rgba(30,27,75,.55);display:flex;align-items:center;justify-content:center;padding:1rem;z-index:10;overflow:auto}
-.sheet{background:var(--paper);border-radius:28px;width:100%;max-width:620px;max-height:94vh;overflow:auto;padding:2rem}
-.sheet h2{font-size:1.7rem;letter-spacing:-.02em}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.5rem;flex-wrap:wrap}
-.preview{margin-top:.6rem;border-radius:16px;max-height:220px;width:100%;object-fit:cover}
-.detail img{width:100%;border-radius:18px;margin:1rem 0}
-.detail .story{white-space:pre-wrap;font-size:1.12rem;line-height:1.75}
-.toast{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.7rem 1.4rem;border-radius:999px;font:600 .9rem 'Bricolage Grotesque';z-index:20}
+  .crown{font-size:56px;display:inline-block;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
 
-@media(max-width:820px){
- #auth{grid-template-columns:1fr}.auth-art{padding:2.5rem 1.5rem;min-height:300px}.auth-form{padding:2rem 1.5rem}
- #app{grid-template-columns:1fr}aside{position:static;height:auto;border:0;border-bottom:1.5px solid var(--line)}.who{margin-top:0}
- .thread{padding-left:1.4rem}.mem::before{left:calc(-1.4rem - 10px)}.row{grid-template-columns:1fr}.fab{right:1rem;bottom:1rem}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  h1{font-size:28px;font-weight:600;line-height:1.25;margin:10px 0 6px}
+  .sub{font-size:16px;line-height:1.6;opacity:.8}
+
+  /* PIN */
+  .dots{display:flex;gap:10px;justify-content:center;margin:22px 0 20px}
+  .dot{width:16px;height:16px;border-radius:50%;background:var(--blush);border:2px solid var(--rose);transition:.15s}
+  .dot.on{background:var(--berry);border-color:var(--berry);transform:scale(1.15)}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:0 auto}
+  .key{
+    font:500 24px 'Fredoka';color:var(--plum);
+    background:var(--blush);border:0;border-radius:22px;height:58px;cursor:pointer;
+    box-shadow:0 4px 0 var(--rose);transition:transform .08s,box-shadow .08s;
+  }
+  .key:active{transform:translateY(4px);box-shadow:0 0 0 var(--rose)}
+  .key.ghost{background:transparent;box-shadow:none;font-size:20px}
+  .key:focus-visible,.btn:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+  .hint{min-height:22px;margin-top:16px;font-size:15px;color:var(--berry)}
+  .shake{animation:shake .4s}
+  @keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+
+  /* messages */
+  .msg{
+    font-family:'Caveat',cursive;font-weight:600;
+    font-size:30px;line-height:1.35;margin:14px 0 4px;min-height:5.4em;
+    text-align:left;
+  }
+  .msg.center{text-align:center}
+  .caret::after{content:'';display:inline-block;width:2px;height:1em;background:var(--berry);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .btn{
+    font:500 18px 'Fredoka';color:#fff;background:var(--berry);
+    border:0;border-radius:999px;padding:14px 30px;margin-top:22px;cursor:pointer;
+    box-shadow:0 5px 0 #A9446C;transition:transform .08s,box-shadow .08s,opacity .3s;
+  }
+  .btn:active{transform:translateY(5px);box-shadow:0 0 0 #A9446C}
+  .btn.hidden{opacity:0;pointer-events:none}
+
+  .progress{display:flex;gap:8px;justify-content:center;margin-bottom:6px}
+  .progress i{width:8px;height:8px;border-radius:50%;background:var(--rose);opacity:.45}
+  .progress i.now{opacity:1;background:var(--berry)}
+
+  .heart{display:inline-block;animation:beat 1.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+
+  /* surat penutup */
+  .letter-card{width:min(100%,460px);background:#FFFDF9;border-radius:14px 36px 14px 36px;padding:30px 26px 26px;
+    box-shadow:0 10px 0 var(--lilac),0 24px 40px rgba(120,80,170,.22);position:relative}
+  .letter-card::before{content:'';position:absolute;inset:10px;border:1.5px dashed var(--rose);border-radius:10px 28px 10px 28px;pointer-events:none}
+  .letter{max-height:46vh;overflow-y:auto;text-align:left;font-family:'Caveat',cursive;font-weight:500;font-size:25px;line-height:1.5;
+    white-space:pre-line;padding:4px 6px;scrollbar-width:thin;scrollbar-color:var(--rose) transparent}
+  .letter.caret::after{content:'';display:inline-block;width:2px;height:1em;background:var(--berry);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @media (max-width:360px){.letter{font-size:22px}}
+  @media (prefers-reduced-motion:reduce){
+    .crown,.heart,.caret::after{animation:none}
+    .shake{animation:none}
+  }
+  @media (max-width:360px){.msg{font-size:26px}}
 </style>
 </head>
 <body>
+<canvas id="petals" aria-hidden="true"></canvas>
 
-<section id="auth">
-  <div class="auth-art">
-    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-    <h1>Simpan yang tak ingin hilang.</h1>
-    <p>Cerita, foto, dan hari-hari yang layak diingat, tersimpan rapi dan hanya untukmu.</p>
+<!-- 0. PIN -->
+<section class="page active" id="p-lock">
+  <div class="card" id="lockCard">
+    <div class="crown">👑</div>
+    <h1>Halo, Tuan Putri</h1>
+    <p class="sub">Ada pesan kecil buat kamu.<br>Masukkan tanggal lahirmu dulu ya<br>(hari-bulan-tahun, 8 angka).</p>
+    <div class="dots" id="dots"></div>
+    <div class="pad" id="pad"></div>
+    <div class="hint" id="hint" aria-live="polite"></div>
   </div>
-  <form class="auth-form" id="authForm">
-    <div class="setup hidden" id="setupNote">Firebase belum dikonfigurasi. Isi <b>firebaseConfig</b> di bagian script file ini.</div>
-    <h2 id="authTitle">Masuk ke arsipmu</h2>
-    <label for="email">Email</label><input id="email" type="email" required autocomplete="email">
-    <label for="pass">Kata sandi</label><input id="pass" type="password" required minlength="6" autocomplete="current-password">
-    <p class="err" id="authErr" role="alert"></p>
-    <button class="btn" id="authBtn" type="submit">Masuk</button>
-    <button class="swap" id="authSwap" type="button">Belum punya akun? Daftar</button>
-  </form>
 </section>
 
-<div id="app" class="hidden">
-  <aside>
-    <div class="brand">Arsip<small>Kenangan pribadi</small></div>
-    <div class="stats">
-      <div class="stat"><b id="sTotal">0</b><span>kenangan</span></div>
-      <div class="stat"><b id="sPhoto">0</b><span>foto</span></div>
-    </div>
-    <div><label for="q" style="margin-top:0">Cari</label><input id="q" type="search" placeholder="Judul atau isi cerita"></div>
-    <div><label style="margin-top:0">Suasana</label><div class="chips" id="chips"></div></div>
-    <div class="who"><div id="who"></div><button class="swap" id="logout" style="margin-top:.4rem">Keluar</button></div>
-  </aside>
-  <main>
-    <div class="today hidden" id="today"></div>
-    <div id="list"></div>
-  </main>
-  <button class="btn fab" id="addBtn">Tulis kenangan</button>
-</div>
+<!-- 1. Salam -->
+<section class="page" id="p-1">
+  <div class="card">
+    <div class="progress"><i class="now"></i><i></i><i></i><i></i></div>
+    <div class="crown">🌸</div>
+    <div class="msg center" data-text="Hai, Putri.&#10;Aku cuma mau bilang beberapa hal.&#10;Boleh ya, sebentar saja?"></div>
+    <button class="btn hidden" data-next>Boleh</button>
+  </div>
+</section>
 
-<div class="modal hidden" id="modal"><div class="sheet" id="sheet"></div></div>
+<!-- 2. Maaf -->
+<section class="page" id="p-2">
+  <div class="card">
+    <div class="progress"><i></i><i class="now"></i><i></i><i></i></div>
+    <div class="crown">🥺</div>
+    <div class="msg" data-text="Aku minta maaf.&#10;Untuk semua kesalahan yang pernah bikin kamu sedih, kesal, atau capek.&#10;Aku sadar, dan aku menyesal."></div>
+    <button class="btn hidden" data-next>Lanjut</button>
+  </div>
+</section>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,updateDoc,deleteDoc,doc,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<!-- 3. Terima kasih -->
+<section class="page" id="p-3">
+  <div class="card">
+    <div class="progress"><i></i><i></i><i class="now"></i><i></i></div>
+    <div class="crown">💖</div>
+    <div class="msg" data-text="Terima kasih.&#10;Untuk semua kebaikanmu, perhatianmu, dan waktu yang pernah kamu kasih.&#10;Semuanya berarti banget buat aku."></div>
+    <button class="btn hidden" data-next>Lanjut</button>
+  </div>
+</section>
 
-// ===== ISI DENGAN KONFIGURASI FIREBASE KAMU =====
-const firebaseConfig = {
-  apiKey: "AIzaSyDd0s1IGtKQBRqNJ6Xmr2s6qnrnRko9eUg",
-  authDomain: "fir-config-5dd73.firebaseapp.com",
-  projectId: "fir-config-5dd73",
-  storageBucket: "fir-config-5dd73.firebasestorage.app",
-  messagingSenderId: "739386608263",
-  appId: "1:739386608263:web:59004086703f9705ed4622",
-  measurementId: "G-J2DR7GMMW2"
-};
-// ================================================
+<!-- 4. Penutup -->
+<section class="page" id="p-4">
+  <div class="letter-card">
+    <div class="progress"><i></i><i></i><i></i><i class="now"></i></div>
+    <div class="crown">💌</div>
+    <div class="msg letter" data-text="Putri,&#10;&#10;Aku lihat kamu sekarang. Kamu kelihatan bahagia banget, bahkan tanpa aku.&#10;&#10;Jujur, awalnya itu bikin aku kesal. Tapi bukan karena kamu salah. Aku kesal karena keinginanku sendiri: aku pengen jadi alasan di balik senyum itu.&#10;&#10;Padahal senyummu bukan buat aku atur, dan bahagiamu memang bukan tentang aku.&#10;&#10;Sekarang aku ngerti, dan aku belajar menerimanya. Melihat kamu baik-baik saja ternyata hal terbaik yang bisa aku lihat.&#10;&#10;Maaf kalau keinginanku sempat bikin semuanya terasa berat. Terima kasih untuk semua kebaikanmu, sabarmu, dan waktu yang pernah kamu kasih.&#10;&#10;Ini yang terakhir. Setelah ini aku nggak akan mengganggu lagi.&#10;&#10;Tetap bahagia ya, Putri. Kamu pantas dapat semuanya. 🤍&#10;&#10;— seseorang yang pernah beruntung mengenalmu"></div>
+    <button class="btn hidden" id="again">Baca lagi dari awal</button>
+  </div>
+</section>
 
-const $ = id => document.getElementById(id);
-const MOODS = {Bahagia:"#F6DDA3",Haru:"#C9C3EC",Lucu:"#A9D6CB",Romantis:"#F2B8C6",Petualangan:"#B7D3F2",Syukur:"#D9E6A8"};
-const BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-const esc = s => (s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt = d => {const [y,m,t]=d.split("-");return `${+t} ${BULAN[+m-1]} ${y}`};
-const toast = t => {const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)};
+<script>
+/* ====== PENGATURAN (boleh diubah) ====== */
+// SHA-256 dari tanggal lahir "28112011" (DDMMYYYY). Ganti kalau perlu:
+// di console browser: crypto.subtle.digest('SHA-256', new TextEncoder().encode('28112011'))
+const PIN_HASH = 'f3e76b5f842e04182003c7eeec8071ba112a75f58378ad583a4ca88c7d94600b';
+const PIN_LENGTH = 8;
+const TYPE_SPEED = 38; // ms per huruf
+/* ======================================= */
 
-const configured = !firebaseConfig.apiKey.startsWith("ISI");
-if(!configured) $("setupNote").classList.remove("hidden");
-let auth,db,unsub=null,items=[],mood="Semua",term="",isSignup=false;
+const $ = s => document.querySelector(s);
+const pages = ['p-lock','p-1','p-2','p-3','p-4'];
+let current = 0, typing = null;
 
-if(configured){
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app); db = getFirestore(app);
-  onAuthStateChanged(auth,u=>{
-    if(unsub){unsub();unsub=null}
-    $("auth").classList.toggle("hidden",!!u);
-    $("app").classList.toggle("hidden",!u);
-    if(!u) return;
-    $("who").textContent = u.email;
-    const q = query(collection(db,"users",u.uid,"memories"),orderBy("date","desc"));
-    unsub = onSnapshot(q,s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));render()},
-      e=>toast("Gagal memuat data: "+e.code));
-  });
+/* ---- PIN ---- */
+let entered = '';
+const dotsEl = $('#dots'), padEl = $('#pad'), hint = $('#hint');
+for(let i=0;i<PIN_LENGTH;i++){const d=document.createElement('span');d.className='dot';dotsEl.appendChild(d)}
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{
+  const b=document.createElement('button');
+  b.className='key'+(k==='⌫'||k===''?' ghost':'');
+  b.textContent=k;
+  if(k==='') b.style.visibility='hidden';
+  else b.setAttribute('aria-label',k==='⌫'?'Hapus':k);
+  b.addEventListener('click',()=>press(k));
+  padEl.appendChild(b);
+});
+document.addEventListener('keydown',e=>{
+  if(current!==0) return;
+  if(/^\d$/.test(e.key)) press(e.key);
+  else if(e.key==='Backspace') press('⌫');
+});
+function renderDots(){[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i<entered.length))}
+async function sha256(s){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
-
-/* ---------- Auth ---------- */
-$("authSwap").onclick=()=>{
-  isSignup=!isSignup;
-  $("authTitle").textContent=isSignup?"Buat arsip baru":"Masuk ke arsipmu";
-  $("authBtn").textContent=isSignup?"Daftar":"Masuk";
-  $("authSwap").textContent=isSignup?"Sudah punya akun? Masuk":"Belum punya akun? Daftar";
-  $("authErr").textContent="";
-};
-$("authForm").onsubmit=async e=>{
-  e.preventDefault();
-  if(!configured){$("authErr").textContent="Konfigurasi Firebase belum diisi.";return}
-  $("authErr").textContent="";
-  try{
-    const fn=isSignup?createUserWithEmailAndPassword:signInWithEmailAndPassword;
-    await fn(auth,$("email").value.trim(),$("pass").value);
-  }catch(err){
-    const m={"auth/invalid-credential":"Email atau kata sandi salah.","auth/email-already-in-use":"Email sudah terdaftar. Silakan masuk.","auth/weak-password":"Kata sandi minimal 6 karakter.","auth/invalid-email":"Format email tidak valid."};
-    $("authErr").textContent=m[err.code]||"Gagal: "+err.code;
+async function press(k){
+  hint.textContent='';
+  if(k==='⌫') entered=entered.slice(0,-1);
+  else if(entered.length<PIN_LENGTH) entered+=k;
+  renderDots();
+  if(entered.length===PIN_LENGTH){
+    const ok = (await sha256(entered))===PIN_HASH;
+    if(ok){ setTimeout(()=>go(1),250); }
+    else{
+      const c=$('#lockCard'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      hint.textContent='Belum cocok. Coba lagi ya 🌷';
+      setTimeout(()=>{entered='';renderDots()},400);
+    }
   }
-};
-$("logout").onclick=()=>signOut(auth);
+}
 
-/* ---------- Render ---------- */
-$("chips").innerHTML=["Semua",...Object.keys(MOODS)].map(m=>`<button class="chip" data-m="${m}">${m}</button>`).join("");
-$("chips").onclick=e=>{const m=e.target.dataset.m;if(m){mood=m;render()}};
-$("q").oninput=e=>{term=e.target.value.toLowerCase();render()};
+/* ---- Halaman & efek ketik ---- */
+function go(i){
+  clearInterval(typing);
+  document.getElementById(pages[current]).classList.remove('active');
+  current=i;
+  const page=document.getElementById(pages[i]);
+  page.classList.add('active');
+  const msg=page.querySelector('.msg');
+  if(msg) typeText(msg,page);
+}
+function typeText(el,page){
+  const text=el.dataset.text, btn=page.querySelector('.btn');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btn.classList.add('hidden');
+  if(reduce){el.textContent=text;el.style.whiteSpace='pre-line';btn.classList.remove('hidden');return}
+  el.textContent='';el.style.whiteSpace='pre-line';el.classList.add('caret');
+  let n=0;
+  typing=setInterval(()=>{
+    el.textContent=text.slice(0,++n);el.scrollTop=el.scrollHeight;
+    if(n>=text.length){clearInterval(typing);el.classList.remove('caret');btn.classList.remove('hidden')}
+  },el.classList.contains('letter')?28:TYPE_SPEED);
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(current+1)));
+$('#again').addEventListener('click',()=>go(1));
 
-function render(){
-  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.m===mood));
-  $("sTotal").textContent=items.length;
-  $("sPhoto").textContent=items.filter(i=>i.photo).length;
-  renderToday();
-  const f=items.filter(i=>(mood==="Semua"||i.mood===mood)&&(!term||(i.title+" "+i.story).toLowerCase().includes(term)));
-  if(!f.length){
-    $("list").innerHTML=`<div class="empty"><h2>${items.length?"Tidak ada yang cocok":"Arsipmu masih kosong"}</h2><p>${items.length?"Coba kata kunci atau suasana lain.":"Mulai dengan satu kenangan yang paling ingin kamu ingat."}</p></div>`;return;
+/* ---- Kelopak jatuh ---- */
+const cv=$('#petals'),ctx=cv.getContext('2d');
+let W,H,petals=[];
+function resize(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',resize);resize();
+const colors=['#F4A9C8','#FFD1E3','#CDB4F6','#FFFFFF'];
+for(let i=0;i<22;i++) petals.push({
+  x:Math.random()*W,y:Math.random()*H,
+  r:(6+Math.random()*8)*devicePixelRatio,
+  s:(.4+Math.random()*.8)*devicePixelRatio,
+  a:Math.random()*6.28,v:.01+Math.random()*.02,
+  c:colors[i%colors.length]
+});
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(const p of petals){
+    p.y+=p.s;p.a+=p.v;p.x+=Math.sin(p.a)*.6*devicePixelRatio;
+    if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
+    ctx.fillStyle=p.c;ctx.globalAlpha=.7;
+    ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.6,0,0,6.28);ctx.fill();
+    ctx.restore();
   }
-  let html="",yr="";
-  for(const i of f){
-    const y=i.date.slice(0,4);
-    if(y!==yr){if(yr)html+="</div>";html+=`<div class="year">${y}</div><div class="thread">`;yr=y}
-    html+=`<article class="mem" tabindex="0" data-id="${i.id}" style="--dot:${MOODS[i.mood]||"#F2B8C6"}">
-      ${i.photo?`<img src="${i.photo}" alt="" loading="lazy">`:""}
-      <div class="body"><div class="meta"><span>${fmt(i.date)}</span><span class="tag">${esc(i.mood)}</span></div>
-      <h3>${esc(i.title)}</h3><p>${esc(i.story)}</p></div></article>`;
-  }
-  $("list").innerHTML=html+"</div>";
+  requestAnimationFrame(draw);
 }
-$("list").onclick=e=>{const a=e.target.closest(".mem");if(a)openDetail(a.dataset.id)};
-$("list").onkeydown=e=>{if(e.key==="Enter"){const a=e.target.closest(".mem");if(a)openDetail(a.dataset.id)}};
-
-function renderToday(){
-  const t=new Date(),md=`${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
-  const m=items.find(i=>i.date.slice(5)===md&&i.date.slice(0,4)!==String(t.getFullYear()));
-  const el=$("today");
-  if(!m){el.classList.add("hidden");return}
-  const n=t.getFullYear()-+m.date.slice(0,4);
-  el.classList.remove("hidden");
-  el.innerHTML=`<div><h2>${n} tahun lalu di hari ini</h2><p>${esc(m.title)}</p></div><button class="btn" data-id="${m.id}">Buka kenangan</button>`;
-  el.querySelector("button").onclick=()=>openDetail(m.id);
-}
-
-/* ---------- Modal ---------- */
-const openModal=h=>{$("sheet").innerHTML=h;$("modal").classList.remove("hidden")};
-const closeModal=()=>$("modal").classList.add("hidden");
-$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-
-function openDetail(id){
-  const i=items.find(x=>x.id===id);if(!i)return;
-  openModal(`<div class="detail"><div class="meta"><span>${fmt(i.date)}</span><span class="tag" style="--dot:${MOODS[i.mood]}">${esc(i.mood)}</span></div>
-  <h2 style="margin-top:.5rem">${esc(i.title)}</h2>${i.photo?`<img src="${i.photo}" alt="">`:""}
-  <p class="story">${esc(i.story)}</p></div>
-  <div class="actions"><button class="btn ghost" id="x">Tutup</button><button class="btn ghost" id="ed">Ubah</button><button class="btn danger" id="del">Hapus</button></div>`);
-  $("x").onclick=closeModal;
-  $("ed").onclick=()=>openForm(i);
-  $("del").onclick=async()=>{
-    if(!confirm("Hapus kenangan ini secara permanen?"))return;
-    await deleteDoc(doc(db,"users",auth.currentUser.uid,"memories",id));closeModal();toast("Kenangan dihapus");
-  };
-}
-
-function openForm(m){
-  const e=!!m;let photo=m?.photo||"";
-  openModal(`<h2>${e?"Ubah kenangan":"Tulis kenangan baru"}</h2>
-  <form id="f"><label for="t">Judul</label><input id="t" required maxlength="90" value="${esc(m?.title)}" placeholder="Contoh: Sore pertama di pantai">
-  <div class="row"><div><label for="d">Tanggal</label><input id="d" type="date" required value="${m?.date||new Date().toISOString().slice(0,10)}"></div>
-  <div><label for="mo">Suasana</label><select id="mo">${Object.keys(MOODS).map(k=>`<option ${m?.mood===k?"selected":""}>${k}</option>`).join("")}</select></div></div>
-  <label for="s">Ceritanya</label><textarea id="s" required placeholder="Apa yang terjadi, siapa yang ada di sana, apa yang kamu rasakan?">${esc(m?.story)}</textarea>
-  <label for="p">Foto (opsional)</label><input id="p" type="file" accept="image/*">
-  <img class="preview ${photo?"":"hidden"}" id="pv" src="${photo}" alt="Pratinjau foto">
-  <p class="err" id="fe" role="alert"></p>
-  <div class="actions"><button type="button" class="btn ghost" id="c">Batal</button><button class="btn" id="sv" type="submit">Simpan kenangan</button></div></form>`);
-  $("c").onclick=closeModal;
-  $("p").onchange=async ev=>{
-    const file=ev.target.files[0];if(!file)return;
-    photo=await compress(file);$("pv").src=photo;$("pv").classList.remove("hidden");
-  };
-  $("f").onsubmit=async ev=>{
-    ev.preventDefault();$("sv").disabled=true;$("sv").textContent="Menyimpan...";
-    const data={title:$("t").value.trim(),date:$("d").value,mood:$("mo").value,story:$("s").value.trim(),photo};
-    try{
-      const col=collection(db,"users",auth.currentUser.uid,"memories");
-      if(e)await updateDoc(doc(col,m.id),data);else await addDoc(col,{...data,createdAt:serverTimestamp()});
-      closeModal();toast("Kenangan tersimpan");
-    }catch(err){$("fe").textContent="Gagal menyimpan: "+err.code;$("sv").disabled=false;$("sv").textContent="Simpan kenangan"}
-  };
-}
-$("addBtn").onclick=()=>openForm();
-
-/* Foto dikecilkan agar muat di Firestore (batas 1 MB per dokumen) */
-function compress(file){
-  return new Promise((res,rej)=>{
-    const r=new FileReader();
-    r.onerror=rej;
-    r.onload=()=>{const im=new Image();im.onerror=rej;
-      im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");
-        c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-        res(c.toDataURL("image/jpeg",.72))};
-      im.src=r.result};
-    r.readAsDataURL(file);
-  });
-}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
 </script>
 </body>
 </html>
